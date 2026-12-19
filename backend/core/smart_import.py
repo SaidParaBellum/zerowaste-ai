@@ -1,4 +1,4 @@
-import urllib.error
+﻿import urllib.error
 import csv, io, json, os, base64, urllib.request, math
 from datetime import date, timedelta
 from collections import defaultdict
@@ -83,3 +83,4 @@ def commit(request):
         with transaction.atomic(): Product.objects.bulk_create([Product(**r) for r in rows])
         return Response({'imported':len(rows)})
     except Exception: return Response({'error':'Invalid or incomplete rows. Check all fields and history.'},status=400)
+
