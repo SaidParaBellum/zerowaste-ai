@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.sqlite3
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.vercel/
+*.log
+inventory_backup_*.json
+.vscode/
+.idea/
+*.v8-backup
+*.v8-backup

@@ -1,0 +1,549 @@
+{
+  "source": "French Bakery Daily Sales",
+  "start": "2022-07-09",
+  "end": "2022-09-30",
+  "products": 20,
+  "observations": 1680,
+  "missing_calendar_days": 2,
+  "assumptions": "Positive sales only; missing product/day records treated as zero sales, including possible closures. Sales are not unconstrained demand.",
+  "summary": {
+    "Recent mean": {
+      "MAE": 6.551,
+      "WAPE_percent": 32.06
+    },
+    "Seasonal naive": {
+      "MAE": 6.1,
+      "WAPE_percent": 29.85
+    },
+    "Random forest": {
+      "MAE": 4.596,
+      "WAPE_percent": 22.49
+    },
+    "Selected per product": {
+      "MAE": 5.735,
+      "WAPE_percent": 28.06
+    }
+  },
+  "products_detail": [
+    {
+      "product": "TRADITIONAL BAGUETTE",
+      "selected": "Seasonal naive",
+      "mae": 39.0,
+      "baseline_mae": 42.55,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 42.55,
+        "Seasonal naive": 39.0,
+        "Random forest": 26.41
+      },
+      "wape": {
+        "Recent mean": 25.57,
+        "Seasonal naive": 23.43,
+        "Random forest": 15.87
+      },
+      "validation_mae": {
+        "Recent mean": 93.33,
+        "Seasonal naive": 80.54,
+        "Random forest": 87.28
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 160.0,
+      "actual_total": 1165.0
+    },
+    {
+      "product": "CROISSANT",
+      "selected": "Seasonal naive",
+      "mae": 10.71,
+      "baseline_mae": 15.2,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 15.2,
+        "Seasonal naive": 10.71,
+        "Random forest": 8.23
+      },
+      "wape": {
+        "Recent mean": 39.42,
+        "Seasonal naive": 27.78,
+        "Random forest": 21.35
+      },
+      "validation_mae": {
+        "Recent mean": 37.81,
+        "Seasonal naive": 27.8,
+        "Random forest": 31.23
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 63.0,
+      "actual_total": 270.0
+    },
+    {
+      "product": "PAIN AU CHOCOLAT",
+      "selected": "Random forest",
+      "mae": 5.92,
+      "baseline_mae": 11.27,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 11.27,
+        "Seasonal naive": 8.29,
+        "Random forest": 5.92
+      },
+      "wape": {
+        "Recent mean": 34.44,
+        "Seasonal naive": 25.33,
+        "Random forest": 18.1
+      },
+      "validation_mae": {
+        "Recent mean": 25.65,
+        "Seasonal naive": 23.16,
+        "Random forest": 21.94
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 49.51,
+      "actual_total": 229.0
+    },
+    {
+      "product": "COUPE",
+      "selected": "Seasonal naive",
+      "mae": 9.71,
+      "baseline_mae": 11.14,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 11.14,
+        "Seasonal naive": 9.71,
+        "Random forest": 9.67
+      },
+      "wape": {
+        "Recent mean": 34.67,
+        "Seasonal naive": 30.22,
+        "Random forest": 30.08
+      },
+      "validation_mae": {
+        "Recent mean": 13.17,
+        "Seasonal naive": 12.38,
+        "Random forest": 12.53
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 27.0,
+      "actual_total": 225.0
+    },
+    {
+      "product": "BANETTE",
+      "selected": "Recent mean",
+      "mae": 5.22,
+      "baseline_mae": 5.22,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 5.22,
+        "Seasonal naive": 6.86,
+        "Random forest": 3.83
+      },
+      "wape": {
+        "Recent mean": 18.1,
+        "Seasonal naive": 23.76,
+        "Random forest": 13.29
+      },
+      "validation_mae": {
+        "Recent mean": 12.14,
+        "Seasonal naive": 14.7,
+        "Random forest": 13.03
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 27.14,
+      "actual_total": 202.0
+    },
+    {
+      "product": "BAGUETTE",
+      "selected": "Seasonal naive",
+      "mae": 12.57,
+      "baseline_mae": 7.88,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 7.88,
+        "Seasonal naive": 12.57,
+        "Random forest": 7.41
+      },
+      "wape": {
+        "Recent mean": 27.03,
+        "Seasonal naive": 43.14,
+        "Random forest": 25.42
+      },
+      "validation_mae": {
+        "Recent mean": 11.04,
+        "Seasonal naive": 10.7,
+        "Random forest": 11.0
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 20.0,
+      "actual_total": 204.0
+    },
+    {
+      "product": "CEREAL BAGUETTE",
+      "selected": "Recent mean",
+      "mae": 4.43,
+      "baseline_mae": 4.43,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 4.43,
+        "Seasonal naive": 3.86,
+        "Random forest": 3.71
+      },
+      "wape": {
+        "Recent mean": 56.36,
+        "Seasonal naive": 49.09,
+        "Random forest": 47.16
+      },
+      "validation_mae": {
+        "Recent mean": 2.89,
+        "Seasonal naive": 3.38,
+        "Random forest": 2.94
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 7.0,
+      "actual_total": 55.0
+    },
+    {
+      "product": "SPECIAL BREAD",
+      "selected": "Recent mean",
+      "mae": 1.43,
+      "baseline_mae": 1.43,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 1.43,
+        "Seasonal naive": 1.71,
+        "Random forest": 2.04
+      },
+      "wape": {
+        "Recent mean": 16.13,
+        "Seasonal naive": 19.35,
+        "Random forest": 23.02
+      },
+      "validation_mae": {
+        "Recent mean": 2.87,
+        "Seasonal naive": 3.0,
+        "Random forest": 3.28
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 5.57,
+      "actual_total": 62.0
+    },
+    {
+      "product": "BOULE 400G",
+      "selected": "Recent mean",
+      "mae": 3.78,
+      "baseline_mae": 3.78,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 3.78,
+        "Seasonal naive": 2.71,
+        "Random forest": 3.64
+      },
+      "wape": {
+        "Recent mean": 56.23,
+        "Seasonal naive": 40.43,
+        "Random forest": 54.17
+      },
+      "validation_mae": {
+        "Recent mean": 3.67,
+        "Seasonal naive": 4.29,
+        "Random forest": 3.96
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 8.14,
+      "actual_total": 47.0
+    },
+    {
+      "product": "VIK BREAD",
+      "selected": "Seasonal naive",
+      "mae": 0.71,
+      "baseline_mae": 5.2,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 5.2,
+        "Seasonal naive": 0.71,
+        "Random forest": 0.88
+      },
+      "wape": {
+        "Recent mean": 113.84,
+        "Seasonal naive": 15.62,
+        "Random forest": 19.15
+      },
+      "validation_mae": {
+        "Recent mean": 4.06,
+        "Seasonal naive": 2.8,
+        "Random forest": 3.49
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 8.0,
+      "actual_total": 32.0
+    },
+    {
+      "product": "CAMPAGNE",
+      "selected": "Random forest",
+      "mae": 1.78,
+      "baseline_mae": 2.22,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 2.22,
+        "Seasonal naive": 2.43,
+        "Random forest": 1.78
+      },
+      "wape": {
+        "Recent mean": 36.21,
+        "Seasonal naive": 39.53,
+        "Random forest": 29.02
+      },
+      "validation_mae": {
+        "Recent mean": 3.55,
+        "Seasonal naive": 3.5,
+        "Random forest": 3.22
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 6.56,
+      "actual_total": 43.0
+    },
+    {
+      "product": "TARTELETTE",
+      "selected": "Recent mean",
+      "mae": 4.2,
+      "baseline_mae": 4.2,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 4.2,
+        "Seasonal naive": 5.14,
+        "Random forest": 3.69
+      },
+      "wape": {
+        "Recent mean": 71.78,
+        "Seasonal naive": 87.8,
+        "Random forest": 63.08
+      },
+      "validation_mae": {
+        "Recent mean": 4.82,
+        "Seasonal naive": 5.43,
+        "Random forest": 4.96
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 9.86,
+      "actual_total": 41.0
+    },
+    {
+      "product": "COOKIE",
+      "selected": "Recent mean",
+      "mae": 2.98,
+      "baseline_mae": 2.98,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 2.98,
+        "Seasonal naive": 3.14,
+        "Random forest": 2.79
+      },
+      "wape": {
+        "Recent mean": 63.2,
+        "Seasonal naive": 66.67,
+        "Random forest": 59.11
+      },
+      "validation_mae": {
+        "Recent mean": 4.08,
+        "Seasonal naive": 5.14,
+        "Random forest": 5.77
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 8.29,
+      "actual_total": 33.0
+    },
+    {
+      "product": "FORMULE SANDWICH",
+      "selected": "Recent mean",
+      "mae": 3.41,
+      "baseline_mae": 3.41,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 3.41,
+        "Seasonal naive": 3.86,
+        "Random forest": 2.51
+      },
+      "wape": {
+        "Recent mean": 53.02,
+        "Seasonal naive": 60.0,
+        "Random forest": 39.02
+      },
+      "validation_mae": {
+        "Recent mean": 4.24,
+        "Seasonal naive": 4.95,
+        "Random forest": 4.53
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 9.29,
+      "actual_total": 45.0
+    },
+    {
+      "product": "BOULE 200G",
+      "selected": "Random forest",
+      "mae": 2.03,
+      "baseline_mae": 2.57,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 2.57,
+        "Seasonal naive": 2.57,
+        "Random forest": 2.03
+      },
+      "wape": {
+        "Recent mean": 36.73,
+        "Seasonal naive": 36.73,
+        "Random forest": 28.97
+      },
+      "validation_mae": {
+        "Recent mean": 2.26,
+        "Seasonal naive": 2.25,
+        "Random forest": 1.98
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 4.92,
+      "actual_total": 49.0
+    },
+    {
+      "product": "KOUIGN AMANN",
+      "selected": "Random forest",
+      "mae": 2.52,
+      "baseline_mae": 3.24,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 3.24,
+        "Seasonal naive": 3.0,
+        "Random forest": 2.52
+      },
+      "wape": {
+        "Recent mean": 113.57,
+        "Seasonal naive": 105.0,
+        "Random forest": 88.16
+      },
+      "validation_mae": {
+        "Recent mean": 5.42,
+        "Seasonal naive": 5.88,
+        "Random forest": 5.29
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 11.52,
+      "actual_total": 20.0
+    },
+    {
+      "product": "FICELLE",
+      "selected": "Recent mean",
+      "mae": 1.41,
+      "baseline_mae": 1.41,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 1.41,
+        "Seasonal naive": 1.57,
+        "Random forest": 1.9
+      },
+      "wape": {
+        "Recent mean": 28.99,
+        "Seasonal naive": 32.35,
+        "Random forest": 39.02
+      },
+      "validation_mae": {
+        "Recent mean": 2.11,
+        "Seasonal naive": 2.71,
+        "Random forest": 2.25
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 5.0,
+      "actual_total": 34.0
+    },
+    {
+      "product": "COMPLET",
+      "selected": "Recent mean",
+      "mae": 0.39,
+      "baseline_mae": 0.39,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 0.39,
+        "Seasonal naive": 1.29,
+        "Random forest": 0.74
+      },
+      "wape": {
+        "Recent mean": 9.69,
+        "Seasonal naive": 32.14,
+        "Random forest": 18.58
+      },
+      "validation_mae": {
+        "Recent mean": 1.72,
+        "Seasonal naive": 2.2,
+        "Random forest": 1.85
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 3.57,
+      "actual_total": 28.0
+    },
+    {
+      "product": "MOISSON",
+      "selected": "Recent mean",
+      "mae": 1.47,
+      "baseline_mae": 1.47,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 1.47,
+        "Seasonal naive": 1.43,
+        "Random forest": 1.2
+      },
+      "wape": {
+        "Recent mean": 26.37,
+        "Seasonal naive": 25.64,
+        "Random forest": 21.61
+      },
+      "validation_mae": {
+        "Recent mean": 1.94,
+        "Seasonal naive": 2.29,
+        "Random forest": 2.28
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 4.14,
+      "actual_total": 39.0
+    },
+    {
+      "product": "BANETTINE",
+      "selected": "Recent mean",
+      "mae": 1.02,
+      "baseline_mae": 1.02,
+      "test_days": 7,
+      "models": {
+        "Recent mean": 1.02,
+        "Seasonal naive": 1.43,
+        "Random forest": 1.02
+      },
+      "wape": {
+        "Recent mean": 18.8,
+        "Seasonal naive": 26.32,
+        "Random forest": 18.8
+      },
+      "validation_mae": {
+        "Recent mean": 1.67,
+        "Seasonal naive": 1.89,
+        "Random forest": 1.91
+      },
+      "folds": 8,
+      "selection": "Lowest rolling validation MAE; final 7 days held out",
+      "error_radius": 3.29,
+      "actual_total": 38.0
+    }
+  ]
+}
