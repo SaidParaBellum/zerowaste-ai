@@ -1,3 +1,4 @@
+import urllib.error
 import csv, io, json, os, base64, urllib.request, math
 from datetime import date, timedelta
 from collections import defaultdict
@@ -31,7 +32,12 @@ def ai(text=None, data=None, mime=None):
     try:
         with urllib.request.urlopen(req,timeout=90) as res: result=json.load(res)
         out=json.loads(''.join(p.get('text','') for p in result['candidates'][0]['content']['parts'] if not p.get('thought')))
-    except Exception: raise ValueError('Gemini extraction failed; check API configuration or try a smaller file')
+        except urllib.error.HTTPError as e:
+        print(f"Smart Import Gemini HTTP error: {e.code}", flush=True)
+        raise ValueError(f"Gemini API error: {e.code}")
+    except Exception as e:
+        print(f"Smart Import error type: {type(e).__name__}", flush=True)
+        raise ValueError("Gemini extraction failed")
     if not isinstance(out,list) or any(not isinstance(r,dict) for r in out): raise ValueError('Invalid AI response')
     return [{k:r.get(k) for k in FIELDS} for r in out], 'AI extraction: verify every value before saving.'
 def parse(f):
