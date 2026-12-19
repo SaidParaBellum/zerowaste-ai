@@ -29,3 +29,4 @@ if os.getenv('PUBLIC_DEMO', '0') == '1':
     REST_FRAMEWORK['DEFAULT_THROTTLE_RATES'] = {
         'anon': '60/min'
     }
+REST_FRAMEWORK['DEFAULT_RENDERER_CLASSES'] = ['rest_framework.renderers.JSONRenderer']
